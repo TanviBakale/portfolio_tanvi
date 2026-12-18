@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanvi Bakale | Full Stack Developer</title>
+<meta name="description" content="Portfolio of Tanvi Bakale, full stack developer building React and Node apps with AI and IoT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME ============ */
+:root{
+  --bg:#f6f7d0; --bg2:#eef3b0; --ink:#1c2a06; --ink2:#4d5a1f;
+  --lime:#c4ea2c; --lime-d:#a9cc17; --card:#fbfce6; --line:#1c2a06;
+  --ghost:rgba(196,234,44,.35);
+}
+:root[data-theme="dark"]{
+  --bg:#10160a; --bg2:#182110; --ink:#eef6c8; --ink2:#a9b57a;
+  --lime:#c4ea2c; --lime-d:#a9cc17; --card:#1a2412; --line:#c4ea2c;
+  --ghost:rgba(196,234,44,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;transition:background .3s,color .3s;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+a{color:inherit}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:110px 0 40px}
+h2{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.03em;margin-bottom:36px}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:var(--lime)}
+.btn.lime{background:var(--lime);color:#1c2a06;border-color:#1c2a06}
+:root[data-theme="dark"] .btn.dark{background:var(--lime);color:#10160a;border-color:var(--lime)}
+:root[data-theme="dark"] .btn.lime{border-color:var(--lime)}
+.pill{display:inline-block;background:var(--lime);color:#1c2a06;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600}
+.badge{display:inline-block;background:var(--ink);color:var(--lime);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600}
+:root[data-theme="dark"] .badge{background:var(--lime);color:#10160a}
+
+/* photo slot: shows placeholder if the image file is missing */
+.ph{position:relative;background:var(--bg2);border:2px dashed var(--ink2);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--ink2);font-size:13px;text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.missing::after{content:attr(data-name);padding:10px}
+.ph.missing img{display:none}
+
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;max-width:1500px}
+nav .logo{font-weight:800;font-size:21px;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{text-decoration:none;color:var(--ink2);font-size:16px;font-weight:500}
+nav ul a:hover{color:var(--ink)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.nav-r button{padding:10px 18px;font-size:15px}
+#themeBtn{width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:var(--ink);font-size:18px}
+@media(max-width:860px){nav ul{display:none}}
+
+/* ============ INTRO ============ */
+#intro{position:fixed;inset:0;z-index:100;background:var(--lime);color:#1c2a06;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#intro.gone{transform:translateY(-101%)}
+#girl{width:min(260px,52vw);height:auto;margin-bottom:6px}
+#intro h1{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:-.03em}
+#intro .sub{font-size:clamp(26px,4vw,40px);margin-top:2px}
+#playBtn{margin-top:22px;background:#1c2a06;color:var(--lime);border-color:#1c2a06;font-size:19px;padding:16px 34px}
+#bars{display:flex;gap:5px;height:34px;align-items:center;margin-top:20px;opacity:.35}
+#bars i{width:6px;height:10px;border-radius:4px;background:#1c2a06;display:block}
+#intro.speaking #bars{opacity:1}
+#intro.speaking #bars i{animation:bar .7s ease-in-out infinite alternate}
+#bars i:nth-child(2n){animation-delay:.15s!important}#bars i:nth-child(3n){animation-delay:.3s!important}#bars i:nth-child(5n){animation-delay:.08s!important}
+@keyframes bar{to{height:32px}}
+#caption{min-height:56px;margin-top:14px;max-width:640px;font-size:19px;font-weight:500}
+#skip{margin-top:12px;font-size:15px;background:none;border:none;color:#1c2a06;text-decoration:underline;cursor:pointer;font-family:inherit}
+#voiceNote{font-size:12px;opacity:.6;margin-top:6px}
+/* girl animation */
+#girl .blink{transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.05)}}
+#girl .bob{animation:bob 3.2s ease-in-out infinite;transform-origin:130px 250px}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-1deg)}}
+#girl .mouth-closed{display:block}#girl .mouth-open{display:none}
+#intro.talking #girl .mouth-closed{display:none}
+#intro.talking #girl .mouth-open{display:block;transform-origin:130px 148px;animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1.1)}}
+#girl .wave{transform-origin:212px 262px;animation:none}
+#intro.speaking #girl .wave{animation:wave 1s ease-in-out 2}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}75%{transform:rotate(14deg)}}
+
+/* ============ HERO ============ */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:90px;overflow:hidden}
+#hero .ghost{position:absolute;left:-1vw;top:50%;transform:translateY(-52%);font-size:clamp(200px,32vw,520px);font-weight:800;letter-spacing:-.05em;color:var(--ghost);line-height:.8;pointer-events:none;user-select:none}
+#hero .wrap{position:relative;width:100%;max-width:1500px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+#hero h1{font-size:clamp(60px,10vw,148px);font-weight:800;letter-spacing:-.05em;line-height:.88}
+#hero p{font-size:clamp(18px,2vw,24px);color:var(--ink2);max-width:520px;margin:28px 0 34px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.arch{justify-self:center;width:min(430px,80vw);aspect-ratio:3/4;position:relative}
+.arch::before{content:"";position:absolute;inset:14px -16px -16px 16px;background:var(--lime);border-radius:999px 999px 14px 14px}
+.arch .ph{position:absolute;inset:0;border-radius:999px 999px 8px 8px;border:5px solid var(--ink);background:var(--bg2)}
+@media(max-width:860px){#hero .wrap{grid-template-columns:1fr}.arch{order:-1;width:min(300px,70vw)}}
+.ticker{background:#1c2a06;color:var(--lime);overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:600;font-size:18px}
+:root[data-theme="dark"] .ticker{background:var(--lime);color:#10160a}
+.ticker div{display:inline-block;animation:tick 32s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ ABOUT / ID CARD ============ */
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.card-stage{height:560px;display:flex;justify-content:center;position:relative}
+.swing{transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;cursor:grab}
+@keyframes swing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+.lanyard{width:16px;height:150px;background:repeating-linear-gradient(180deg,#1c2a06 0 10px,#2d430c 10px 20px);border-radius:0 0 4px 4px}
+:root[data-theme="dark"] .lanyard{background:repeating-linear-gradient(180deg,var(--lime) 0 10px,var(--lime-d) 10px 20px)}
+.clip{width:34px;height:20px;background:#888;border-radius:4px;margin-top:-2px}
+.idcard{width:270px;background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:18px 18px 22px;text-align:center;box-shadow:10px 10px 0 var(--lime);margin-top:-2px}
+.idcard .slot{width:60px;height:8px;border-radius:6px;background:var(--ink);margin:0 auto 12px}
+.idcard .tag{font-size:11px;letter-spacing:.25em;font-weight:800}
+.idcard .ph{width:170px;height:200px;margin:10px auto;border-radius:12px;border:3px solid var(--ink)}
+.idcard h3{font-size:24px;letter-spacing:-.02em}
+.idcard small{display:block;color:var(--ink2)}
+.idcard .stripe{height:26px;margin-top:14px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px,var(--ink) 6px 7px,transparent 7px 11px)}
+.about-txt p{font-size:21px;color:var(--ink2);margin-bottom:18px;max-width:640px}
+.about-txt p b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;max-width:640px}
+.facts div{border:2px solid var(--ink);border-radius:16px;padding:16px;background:var(--card)}
+.facts strong{display:block;font-size:30px;letter-spacing:-.03em}
+.facts span{font-size:14px;color:var(--ink2)}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}.card-stage{height:520px}}
+
+/* ============ SKILLS ============ */
+.skill-row{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:22px 0;border-top:2px solid var(--line);align-items:center}
+.skill-row:last-child{border-bottom:2px solid var(--line)}
+.skill-row h4{font-size:16px}
+.skill-row .tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-row .pill{font-size:14px;padding:5px 14px;transition:transform .15s}
+.skill-row .pill:hover{transform:scale(1.08) rotate(-2deg)}
+@media(max-width:600px){.skill-row{grid-template-columns:1fr;gap:10px}}
+
+/* ============ WORK ============ */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:34px 0;border-top:2px solid var(--line)}
+.proj:last-child{border-bottom:2px solid var(--line)}
+.proj .no{font-size:14px;color:var(--ink2);font-weight:600}
+.proj h3{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1.05;margin:6px 0 10px}
+.proj .stack{font-size:14px;color:var(--ink2);font-style:italic;margin-bottom:12px}
+.proj ul{margin:16px 0 0 20px;color:var(--ink2);font-size:17px}
+.proj li{margin-bottom:8px}
+.shots{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.shots .ph{height:190px}
+.shots .ph.wide{grid-column:1/-1;height:250px}
+.shots.pair{grid-template-columns:.95fr 1.64fr;max-width:560px}
+.shots.pair .ph{height:210px}
+@media(max-width:860px){.proj{grid-template-columns:1fr}}
+@media(max-width:600px){.shots.pair{grid-template-columns:1fr}.shots.pair .ph{height:220px}}
+
+/* ============ EDUCATION ============ */
+.edu{border:2px solid var(--ink);border-radius:22px;padding:30px;background:var(--card);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:8px 8px 0 var(--lime)}
+.edu h3{font-size:26px;letter-spacing:-.02em}
+.edu p{color:var(--ink2);font-size:18px}
+
+/* ============ ACHIEVEMENTS ============ */
+.hl{background:#1c2a06;color:#eef6c8;border-radius:28px;padding:44px;margin-bottom:30px;position:relative;overflow:hidden}
+:root[data-theme="dark"] .hl{background:var(--lime);color:#10160a}
+.hl .star{position:absolute;right:30px;top:20px;font-size:64px;opacity:.9}
+.hl .badge{background:var(--lime);color:#1c2a06}
+:root[data-theme="dark"] .hl .badge{background:#10160a;color:var(--lime)}
+.hl h3{font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;margin:14px 0 10px;line-height:1.05}
+.hl p{font-size:19px;max-width:700px;opacity:.9}
+.hl .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.hl .gal .ph{height:300px;border-color:rgba(196,234,44,.5);background:rgba(255,255,255,.06);color:inherit}
+:root[data-theme="dark"] .hl .gal .ph{border-color:#10160a}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ach{border:2px solid var(--ink);border-radius:22px;padding:22px;background:var(--card)}
+.ach .ph{height:260px;margin-bottom:16px}
+.ach h3{font-size:24px;letter-spacing:-.02em;margin:8px 0 6px}
+.ach p{color:var(--ink2);font-size:17px}
+@media(max-width:860px){.ach-grid,.hl .gal{grid-template-columns:1fr}.hl{padding:28px}}
+
+/* ============ CONTACT ============ */
+#contact{padding-bottom:90px}
+.contact-box{background:var(--lime);color:#1c2a06;border-radius:32px;padding:60px 40px;text-align:center;border:3px solid var(--ink)}
+:root[data-theme="dark"] .contact-box{border-color:var(--lime)}
+.contact-box h2{margin-bottom:12px}
+.contact-box p{font-size:20px;margin-bottom:28px}
+.contact-box .btns{justify-content:center}
+.contact-box .btn.dark{background:#1c2a06;color:var(--lime);border-color:#1c2a06}
+.contact-box .btn.lime{background:transparent;border-color:#1c2a06;color:#1c2a06}
+footer{text-align:center;padding:30px;color:var(--ink2);font-size:14px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= INTRO SCREEN ================= -->
+<div id="intro">
+  <!-- Animated cartoon girl (pure SVG, mouth moves while voice speaks) -->
+  <svg id="girl" viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg" aria-label="Animated avatar of Tanvi">
+    <g class="bob">
+      <!-- back hair -->
+      <path d="M62 120 C52 60 90 28 130 28 C170 28 208 60 198 120 C200 175 214 215 196 250 L64 250 C46 215 60 175 62 120Z" fill="#1d1208"/>
+      <!-- neck + body -->
+      <rect x="112" y="178" width="36" height="40" rx="12" fill="#c98f66"/>
+      <path d="M40 300 C42 238 80 214 130 214 C180 214 218 238 220 300Z" fill="#23365a"/>
+      <path d="M130 214 L104 232 L130 300 L156 232Z" fill="#f2f4f2"/>
+      <path d="M130 214 L112 224 L130 252Z" fill="#c98f66"/>
+      <path d="M130 214 L148 224 L130 252Z" fill="#c98f66"/>
+      <path d="M104 232 L90 300 L130 300Z M156 232 L170 300 L130 300Z" fill="#1c2c4a"/>
+      <!-- waving hand -->
+      <g class="wave"><ellipse cx="226" cy="236" rx="14" ry="18" fill="#c98f66"/><rect x="212" y="248" width="28" height="30" rx="10" fill="#23365a"/></g>
+      <!-- face -->
+      <ellipse cx="130" cy="120" rx="58" ry="66" fill="#d9a077"/>
+      <!-- ears -->
+      <ellipse cx="72" cy="126" rx="8" ry="12" fill="#d9a077"/><ellipse cx="188" cy="126" rx="8" ry="12" fill="#d9a077"/>
+      <!-- hair front / parting -->
+      <path d="M70 108 C74 58 104 44 130 46 C158 44 188 60 190 108 C176 84 152 70 130 68 C108 70 84 84 70 108Z" fill="#1d1208"/>
+      <!-- eyebrows -->
+      <path d="M92 98 q14-8 28 0" stroke="#1d1208" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M140 98 q14-8 28 0" stroke="#1d1208" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- eyes -->
+      <g class="blink"><ellipse cx="106" cy="118" rx="9" ry="11" fill="#fff"/><circle cx="107" cy="119" r="6" fill="#2b1a0c"/><circle cx="109" cy="116" r="2" fill="#fff"/></g>
+      <g class="blink"><ellipse cx="154" cy="118" rx="9" ry="11" fill="#fff"/><circle cx="155" cy="119" r="6" fill="#2b1a0c"/><circle cx="157" cy="116" r="2" fill="#fff"/></g>
+      <!-- nose + bindi-free cheeks -->
+      <path d="M130 124 q-4 14 2 16" stroke="#b97b55" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="94" cy="144" r="9" fill="#e58f7a" opacity=".35"/><circle cx="166" cy="144" r="9" fill="#e58f7a" opacity=".35"/>
+      <!-- mouth -->
+      <path class="mouth-closed" d="M114 152 q16 12 32 0" stroke="#8a2f3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g class="mouth-open"><ellipse cx="130" cy="154" rx="14" ry="10" fill="#6d1f2c"/><ellipse cx="130" cy="159" rx="8" ry="4" fill="#e0707f"/></g>
+      <!-- glasses -->
+      <g stroke="#1c2a06" stroke-width="3" fill="none"><rect x="88" y="104" width="38" height="30" rx="13"/><rect x="134" y="104" width="38" height="30" rx="13"/><path d="M126 118 h8"/></g>
+    </g>
+  </svg>
+  <h1>Hi, I’m Tanvi.</h1>
+  <div class="sub serif" id="subline">Press play to hear my intro.</div>
+  <div id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="caption" aria-live="polite"></div>
+  <button class="btn" id="playBtn">▶ Play intro</button>
+  <button id="skip">Skip to portfolio</button>
+  <div id="voiceNote"></div>
+</div>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#hero">Tanvi Bakale</a>
+    <ul>
+      <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#work">Work</a></li>
+      <li><a href="#education">Education</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-r">
+      <button class="btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+      <button class="btn lime" id="replayBtn">Replay intro</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header id="hero">
+  <div class="ghost" aria-hidden="true">TANVI</div>
+  <div class="wrap">
+    <div>
+      <h1>Full Stack<br>Developer.</h1>
+      <p>I build web apps with React and Node, add AI where it helps, and ship them online.</p>
+      <div class="btns"><a class="btn dark" href="#work">See my work</a><a class="btn lime" href="#contact">Let’s talk</a></div>
+    </div>
+    <div class="arch"><div class="ph" data-name="images/tanvi.jpg"><img src="images/tanvi.jpg" alt="Tanvi Bakale"></div></div>
+  </div>
+</header>
+<div class="ticker"><div id="tickerTxt"></div></div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about"><div class="wrap">
+  <h2 class="reveal">About me</h2>
+  <div class="about-grid">
+    <div class="card-stage reveal">
+      <div class="swing">
+        <div class="lanyard"></div><div class="clip"></div>
+        <div class="idcard">
+          <div class="slot"></div>
+          <div class="tag">DEVELOPER ID</div>
+          <div class="ph" data-name="images/tanvi.jpg"><img src="images/tanvi.jpg" alt="Tanvi Bakale ID photo"></div>
+          <h3>Tanvi Bakale</h3>
+          <small>Full Stack · AI · IoT</small>
+          <small>Bajaj Institute of Technology, Wardha</small>
+          <div class="stripe"></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-txt reveal">
+      <p>I’m a <b>full stack developer</b> from Wardha, Maharashtra. I like building things that are used, not just demoed: a React front end, a Node or FastAPI back end, a database, and a live link.</p>
+      <p>My projects often sit where software meets hardware. I’ve worked with <b>ESP32 sensors, MQTT and AWS IoT Core</b>, and added <b>computer vision and GenAI</b> on top to turn raw readings into decisions.</p>
+      <p>My smart solar monitoring system was a finalist at <b>L&amp;T TECHgium</b>, and our team won a prize at the India International Science Festival 2025.</p>
+      <div class="facts">
+        <div><strong>5</strong><span>Projects shipped</span></div>
+        <div><strong>2</strong><span>National-level events</span></div>
+        <div><strong>3</strong><span>Tiers deployed live</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills"><div class="wrap">
+  <h2 class="reveal">What I work with</h2>
+  <div class="reveal" id="skillList"></div>
+</div></section>
+
+<!-- ================= WORK ================= -->
+<section id="work"><div class="wrap">
+  <h2 class="reveal">Selected work</h2>
+
+  <article class="proj reveal">
+    <div>
+      <div class="no">01</div>
+      <h3>Smart Solar Panel Monitoring System</h3>
+      <div class="stack">React.js, Flutter, AWS IoT Core, ESP32, MQTT, YOLOv8, GenAI</div>
+      <span class="badge">L&amp;T TECHgium 2026 finalist</span>
+      <ul>
+        <li>Real-time dashboard in React.js and Flutter showing ESP32 sensor data streamed through MQTT and AWS IoT Core, with a digital twin view.</li>
+        <li>INA219 current sensors on an ESP32 board measure each panel’s voltage and current.</li>
+        <li>YOLOv8 fault detection and GenAI alerts that flag panel issues automatically, with a per-panel health report and root cause analysis.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="ph wide" data-name="images/solar-dashboard.jpg"><img src="images/solar-dashboard.jpg" alt="Panel health report dashboard"></div>
+      <div class="ph" data-name="images/solar-hardware.jpg"><img src="images/solar-hardware.jpg" alt="ESP32 with INA219 current sensors"></div>
+      <div class="ph" data-name="images/setup.jpg"><img src="images/setup.jpg" alt="Solar panel hardware setup"></div>
+    </div>
+  </article>
+
+  <article class="proj reveal">
+    <div>
+      <div class="no">02</div>
+      <h3>Student Information Management System</h3>
+      <div class="stack">React.js, Node.js, Express.js, MongoDB Atlas, REST APIs, Netlify, Render</div>
+      <span class="badge">Three-tier cloud app</span>
+      <ul>
+        <li>Deployed a three-tier app: frontend on Netlify, Express API on Render, database on MongoDB Atlas.</li>
+        <li>REST endpoints to add, view, search, update and delete student records, with the connection string kept in a Render environment variable.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="proj reveal">
+    <div>
+      <div class="no">03</div>
+      <h3>GenAI Digital Twin for Medical Device Design</h3>
+      <div class="stack">React.js, FastAPI, Python, Gemini API, RAG</div>
+      <span class="badge">Semi-finalist, Tata Elxsi Teleport S3</span>
+      <ul>
+        <li>Full stack app with a React.js frontend and FastAPI APIs for design assistance, compliance checks and risk analysis.</li>
+        <li>RAG knowledge system over medical standards and datasheets, using the Gemini API for design guidance and virtual validation.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="proj reveal">
+    <div>
+      <div class="no">04</div>
+      <h3>Athlyst: AI Sports Talent Assessment</h3>
+      <div class="stack">Flutter, Firebase, MediaPipe Pose, TensorFlow Lite, OpenCV</div>
+      <span class="badge">Mobile app</span>
+      <ul>
+        <li>Flutter app that analyses athlete performance with MediaPipe Pose and TensorFlow Lite, saving results and reports in Firebase.</li>
+        <li>Real-time squat and sit-up tracking with joint-angle measurement, stage detection, and automatic rep counting.</li>
+        <li>Automates fitness-test assessment, talent scoring and reporting to replace manual evaluation.</li>
+      </ul>
+    </div>
+    <div class="shots pair">
+      <div class="ph" data-name="images/sports-squat.jpg"><img src="images/sports-squat.jpg" alt="Real-time squat detection with pose skeleton, angle, stage and rep count"></div>
+      <div class="ph" data-name="images/sports-situp.jpg"><img src="images/sports-situp.jpg" alt="Real-time sit-up test with pose skeleton, angle and rep count"></div>
+    </div>
+  </article>
+
+  <article class="proj reveal">
+    <div>
+      <div class="no">05</div>
+      <h3>Raspberry Pi Thermal Camera</h3>
+      <div class="stack">Raspberry Pi, Python, OpenCV, MLX thermal sensor, VNC</div>
+      <span class="badge">Hardware + vision</span>
+      <ul>
+        <li>Python app on a Raspberry Pi that reads a thermal sensor and renders a live colour heatmap with OpenCV.</li>
+        <li>Overlays minimum, maximum and centre temperature on every frame, and is operated remotely over VNC.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="ph wide" data-name="images/thermal.jpg"><img src="images/thermal.jpg" alt="Thermal camera heatmap on Raspberry Pi"></div>
+    </div>
+  </article>
+</div></section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education"><div class="wrap">
+  <h2 class="reveal">Education</h2>
+  <div class="edu reveal">
+    <div>
+      <!-- EDIT: put your exact degree, branch and years here -->
+      <h3>Bajaj Institute of Technology</h3>
+      <p>Wardha, Maharashtra</p>
+      <p>Bachelor of Technology · add your branch and years</p>
+    </div>
+    <div><span class="pill">add CGPA when confirmed</span></div>
+  </div>
+</div></section>
+
+<!-- ================= ACHIEVEMENTS ================= -->
+<section id="achievements"><div class="wrap">
+  <h2 class="reveal">Achievements</h2>
+
+  <div class="hl reveal">
+    <div class="star" aria-hidden="true">★</div>
+    <span class="badge">Highlight</span>
+    <h3>Finalist, L&amp;T Technology Services TECHgium, 9th Edition</h3>
+    <p>Presented our <b>GenAI IoT Digital Twin for Solar Monitoring</b> to engineers and visitors at the TECHgium finals, representing Bajaj Institute of Technology, Wardha.</p>
+    <div class="gal">
+      <div class="ph" data-name="images/techgium-1.jpg"><img src="images/techgium-1.jpg" alt="At the TECHgium 9th edition entrance"></div>
+      <div class="ph" data-name="images/techgium-2.jpg"><img src="images/techgium-2.jpg" alt="Explaining the project at the TECHgium stall"></div>
+      <div class="ph" data-name="images/techgium-3.jpg"><img src="images/techgium-3.jpg" alt="Crowd at the TECHgium project stall"></div>
+    </div>
+  </div>
+
+  <div class="ach-grid">
+    <div class="ach reveal">
+      <div class="ph" data-name="images/iisf.jpg"><img src="images/iisf.jpg" alt="Receiving the IISF 2025 consolation prize"></div>
+      <span class="pill">2025</span>
+      <h3>Consolation Prize, India International Science Festival</h3>
+      <p>Won a ₹20,000 consolation prize at IISF 2025 with my team.</p>
+    </div>
+    <div class="ach reveal">
+      <span class="pill">Tata Elxsi</span>
+      <h3>Semi-finalist, Teleport Season 3</h3>
+      <p>Reached the semi-finals with the GenAI Digital Twin for Medical Device Design.</p>
+      <br>
+      <span class="pill">Project 5</span>
+      <h3>Hardware and vision work</h3>
+      <p>Built a Raspberry Pi thermal imaging tool alongside the solar IoT system.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact"><div class="wrap">
+  <div class="contact-box reveal">
+    <h2>Let’s build something.</h2>
+    <p>Open to internships, full time roles and interesting collaborations.</p>
+    <div class="btns">
+      <!-- EDIT these links -->
+      <a class="btn dark" href="mailto:your-email@example.com">Email me</a>
+      <a class="btn lime" href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn lime" href="https://github.com/TanviBakale" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</div></section>
+<footer>© <span id="yr"></span> Tanvi Bakale</footer>
+
+<script>
+/* ================= EDIT HERE ================= */
+const SPEECH = [
+  "Hi, I'm Tanvi Bakale, a full stack developer from Wardha.",
+  "I build web apps with React and Node, add AI where it helps, and ship them online.",
+  "My smart solar monitoring system was a finalist at L and T TECHgium.",
+  "Take a look around, and let's build something together."
+];
+const SKILLS = {
+  "Frontend":["JavaScript","React.js","Tailwind CSS","HTML","CSS","Flutter"],
+  "Backend":["Node.js","Express.js","FastAPI","Flask","REST APIs"],
+  "Databases":["MongoDB","MongoDB Atlas","PostgreSQL","MySQL","Firebase"],
+  "Tools and cloud":["Git","GitHub","Netlify","Render","AWS IoT Core","MQTT"],
+  "AI and ML":["Machine Learning","RAG","LLMs","OpenCV","YOLOv8","Scikit-learn"],
+  "Languages":["Python","JavaScript","SQL"]
+};
+const TICKER = ["Express.js","FastAPI","MongoDB","PostgreSQL","Firebase","Flutter","AWS IoT Core","RAG","YOLOv8","OpenCV","Python","React.js","Node.js","MQTT"];
+
+/* ================= RENDER ================= */
+document.getElementById('yr').textContent = new Date().getFullYear();
+const t = TICKER.join(' · ') + ' · ';
+document.getElementById('tickerTxt').textContent = t + t + t + t;
+document.getElementById('skillList').innerHTML = Object.entries(SKILLS).map(([k,v]) =>
+  `<div class="skill-row"><h4>${k}</h4><div class="tags">${v.map(s=>`<span class="pill">${s}</span>`).join('')}</div></div>`).join('');
+
+/* missing photo -> dashed placeholder instead of a broken icon */
+document.querySelectorAll('.ph img').forEach(img => {
+  const mark = () => img.parentElement.classList.add('missing');
+  img.addEventListener('error', mark);
+  if (img.complete && img.naturalWidth === 0) mark();
+});
+
+/* scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* dark mode */
+const root = document.documentElement, themeBtn = document.getElementById('themeBtn');
+function setTheme(m){ root.dataset.theme = m; themeBtn.textContent = m === 'dark' ? '☀️' : '🌙'; try{localStorage.setItem('theme',m)}catch(e){} }
+let saved = null; try{ saved = localStorage.getItem('theme') }catch(e){}
+setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+themeBtn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ================= INTRO: female voice + talking avatar ================= */
+const intro = document.getElementById('intro'), cap = document.getElementById('caption'),
+      playBtn = document.getElementById('playBtn'), sub = document.getElementById('subline'),
+      note = document.getElementById('voiceNote');
+let voice = null, running = false, token = 0;
+const synth = window.speechSynthesis;
+
+function pickVoice(){
+  if (!synth) return;
+  const vs = synth.getVoices(); if (!vs.length) return;
+  const femaleHint = /(female|zira|samantha|heera|neerja|veena|aria|jenny|susan|hazel|karen|moira|tessa|fiona|victoria|google uk english female|google us english)/i;
+  const maleHint = /(male|david|mark|ravi|rishi|george|james|daniel|alex)\b/i;
+  const score = v => {
+    let s = 0;
+    if (/en[-_]IN/i.test(v.lang)) s += 4; else if (/^en/i.test(v.lang)) s += 2;
+    if (femaleHint.test(v.name) && !/\bmale\b/i.test(v.name)) s += 5;
+    if (maleHint.test(v.name) && !femaleHint.test(v.name)) s -= 6;
+    if (/natural|online/i.test(v.name)) s += 1;
+    return s;
+  };
+  voice = vs.slice().sort((a,b) => score(b)-score(a))[0];
+}
+if (synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
+
+function endIntro(){
+  token++; running = false;
+  if (synth) synth.cancel();
+  intro.classList.remove('speaking','talking');
+  intro.classList.add('gone');
+  document.body.classList.remove('locked');
+  window.scrollTo(0,0);
+}
+function speakLine(i, my){
+  if (my !== token) return;
+  if (i >= SPEECH.length){ setTimeout(() => { if (my === token) endIntro(); }, 700); return; }
+  cap.textContent = SPEECH[i];
+  const u = new SpeechSynthesisUtterance(SPEECH[i]);
+  if (voice){ u.voice = voice; u.lang = voice.lang; }
+  u.rate = .98; u.pitch = 1.15;
+  u.onstart = () => intro.classList.add('talking');
+  u.onend   = () => { intro.classList.remove('talking'); speakLine(i+1, my); };
+  u.onerror = () => { intro.classList.remove('talking'); speakLine(i+1, my); };
+  synth.speak(u);
+}
+function playIntro(){
+  if (running) return;
+  token++; const my = token; running = true;
+  intro.classList.remove('gone'); document.body.classList.add('locked');
+  intro.classList.add('speaking'); playBtn.style.display = 'none'; sub.textContent = 'Listen in…';
+  if (!synth){ // no speech support: show captions on a timer
+    let i = 0; const tick = () => { if (my!==token) return; if (i>=SPEECH.length) return endIntro(); cap.textContent = SPEECH[i++]; intro.classList.add('talking'); setTimeout(()=>{intro.classList.remove('talking'); tick()}, 3200); };
+    return tick();
+  }
+  synth.cancel(); pickVoice();
+  note.textContent = voice ? 'Voice: ' + voice.name : '';
+  speakLine(0, my);
+}
+playBtn.onclick = playIntro;
+document.getElementById('skip').onclick = endIntro;
+document.getElementById('replayBtn').onclick = () => {
+  window.scrollTo(0,0); cap.textContent=''; sub.textContent='Press play to hear my intro.';
+  playBtn.style.display=''; intro.classList.remove('speaking','talking'); intro.classList.remove('gone');
+  document.body.classList.add('locked'); running = false;
+};
+</script>
+</body>
+</html>
